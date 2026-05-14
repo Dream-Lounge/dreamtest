@@ -4,6 +4,7 @@ import { AuthLayout } from "@/components/layout/AuthLayout";
 import { Home } from "@/pages/Home";
 import { ClubDetail } from "@/pages/ClubDetail";
 import { ClubApplication } from "@/pages/ClubApplication";
+import { ApplicationDrafts } from "@/pages/ApplicationDrafts";
 import { ApplicationStatus } from "@/pages/ApplicationStatus";
 import { Signup } from "@/pages/Signup";
 import { Login } from "@/pages/Login";
@@ -13,6 +14,7 @@ import { MyClubs } from "@/pages/MyClubs";
 import { ClubCommunity } from "@/pages/ClubCommunity";
 import { AdminRoute } from "@/components/common/AdminRoute";
 import { AdminPage } from "@/pages/AdminPage";
+import { ClubsPage } from "@/pages/ClubsPage";
 
 /**
  * 앱의 메인 진입점 컴포넌트
@@ -33,6 +35,7 @@ function App() {
         {/* 헤더/푸터 있는 일반 페이지 */}
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/clubs" element={<ClubsPage />} />
           <Route path="/club/:id" element={<ClubDetail />} />
           <Route path="/club/:id/community" element={<ClubCommunity />} />
           <Route path="/users/:studentId/clubs" element={<MyClubs />} />
@@ -49,6 +52,7 @@ function App() {
               path="/applications/:id/view"
               element={<ClubApplication />}
             />
+            <Route path="/users/:studentId/drafts" element={<ApplicationDrafts />} />
             <Route path="/users/:studentId/applications" element={<ApplicationStatus />} />
           </Route>
         </Route>
